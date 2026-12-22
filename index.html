@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAKO · كل تجارتك في صندوق واحد</title>
+<meta name="description" content="TAKO: برنامج تسيير المحل والجملة والتجارة الإلكترونية في الجزائر. حمّله وجرّبه 3 أيام مجانًا.">
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="TAKO · كل تجارتك في صندوق واحد">
+<meta property="og:description" content="الطلبيات، المخزون، التوصيل والأرباح. جرّبه 3 أيام مجانًا.">
+<meta property="og:image" content="app.jpg">
+<style>
+@font-face{font-family:T;src:url(fonts/tajawal-400-arabic.woff2) format('woff2');font-weight:400}
+@font-face{font-family:T;src:url(fonts/tajawal-700-arabic.woff2) format('woff2');font-weight:700}
+@font-face{font-family:T;src:url(fonts/tajawal-800-arabic.woff2) format('woff2');font-weight:800}
+@font-face{font-family:C;src:url(fonts/cairo-arabic.woff2) format('woff2');font-weight:200 1000}
+@font-face{font-family:CL;src:url(fonts/cairo-latin.woff2) format('woff2');font-weight:200 1000}
+:root{--bg:#f6efe4;--ink:#1c1917;--mut:#78716c;--o:#ea580c;--o2:#f97316;--line:#e7dccb;--cs:190px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:T,system-ui,sans-serif;line-height:1.75;overflow-x:hidden}
+a{color:inherit}
+bdi{unicode-bidi:isolate}
+.w{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
+header{position:fixed;top:0;inset-inline:0;z-index:20;transition:background .3s}
+header.sc{background:rgba(246,239,228,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:22px;height:68px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:CL,C;font-weight:900;font-size:22px;letter-spacing:1px}
+.brand img{width:32px;height:32px}
+header nav{display:flex;gap:20px;font-size:14.5px;color:#57534e}
+header nav a{text-decoration:none}
+header .r{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 22px;font:700 15px T,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.or{background:linear-gradient(135deg,var(--o2),var(--o));color:#fff;box-shadow:0 14px 30px rgba(234,88,12,.32)}
+.btn.ln{border:1.5px solid var(--ink)}
+.btn svg{width:18px;height:18px}
+#stage{position:fixed;inset:0;pointer-events:none;z-index:10}
+#cubew{position:absolute;left:0;top:0;width:var(--cs);height:var(--cs);will-change:transform;perspective:900px}
+#cube{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.fc{position:absolute;inset:0;border-radius:10%;backface-visibility:hidden}
+.f1{background:linear-gradient(160deg,#fb923c,#ea580c);transform:translateZ(calc(var(--cs)/2))}
+.f2{background:linear-gradient(160deg,#ea580c,#9a3412);transform:rotateY(90deg) translateZ(calc(var(--cs)/2))}
+.f3{background:linear-gradient(160deg,#c2410c,#7c2d12);transform:rotateY(180deg) translateZ(calc(var(--cs)/2))}
+.f4{background:linear-gradient(160deg,#f97316,#c2410c);transform:rotateY(-90deg) translateZ(calc(var(--cs)/2))}
+.f5{background:linear-gradient(160deg,#fed7aa,#fb923c);transform:rotateX(90deg) translateZ(calc(var(--cs)/2))}
+.f6{background:#7c2d12;transform:rotateX(-90deg) translateZ(calc(var(--cs)/2))}
+.fc::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.28),transparent 45%)}
+.tee{position:absolute;inset:0}
+.tee i{position:absolute;background:#fff;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.tee .a{width:58%;height:15%;top:22%;left:21%}.tee .b{width:16%;height:56%;top:22%;left:42%}
+.tape{position:absolute;top:0;bottom:0;left:42%;right:42%;background:rgba(255,247,237,.75)}
+#shadow{position:absolute;left:0;top:0;width:var(--cs);height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(68,40,20,.35),transparent);will-change:transform}
+section{position:relative}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:60px}
+.hero h1{font-family:C;font-weight:900;font-size:clamp(64px,11vw,168px);line-height:.98;margin:0;letter-spacing:-1px}
+.hero h1 span{display:block}
+.hero h1 .gh{color:#a8a29e}
+.hero h1 .o{color:var(--o)}
+.hero .row{display:flex;align-items:flex-end;gap:40px;margin-top:34px;flex-wrap:wrap}
+.hero p{max-width:470px;font-size:18px;color:#44403c;margin:0}
+.spot{position:absolute;width:var(--cs);height:var(--cs)}
+.hero .spot{left:12%;top:30%}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll i{width:2px;height:34px;background:linear-gradient(var(--ink),transparent);animation:sd 1.6s infinite}
+@keyframes sd{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.step{min-height:100vh;display:flex;align-items:center;border-top:1px solid var(--line)}
+.step .w{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;width:100%}
+.num{font-family:CL,C;font-weight:900;font-size:22px;color:var(--o)}
+.step h2{font-family:C;font-weight:900;font-size:clamp(48px,7vw,104px);line-height:1;margin:6px 0 18px}
+.step p{font-size:18px;color:#44403c;margin:0 0 22px;max-width:460px}
+.step .vis{position:relative;min-height:420px;display:grid;place-items:center}
+.step .vis .spot{left:50%;top:50%;transform:translate(-50%,-50%)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+.win{position:relative;z-index:12;width:min(420px,100%);background:#fff;border-radius:12px;box-shadow:0 30px 60px rgba(28,25,23,.18);overflow:hidden;font-family:'Segoe UI',system-ui,sans-serif;direction:ltr;text-align:left;transform:rotate(-2deg)}
+.win .h{background:#0b5cad;color:#fff;padding:14px 16px;font-weight:600;font-size:17px}
+.win .c{padding:14px 16px;font-size:14px;color:#1f2937}
+.win u{color:#0b5cad;font-weight:600}
+.win .bt{display:flex;justify-content:flex-end;gap:8px;padding:0 16px 16px}
+.win .bt span{border:1px solid #9ca3af;padding:6px 14px;border-radius:4px;font-size:13.5px}
+.win .bt .hl{outline:3px solid var(--o2);outline-offset:2px;background:#fff7ed}
+.lap{position:relative;z-index:12;width:min(560px,100%)}
+.lap .scr{background:#111;border-radius:16px 16px 4px 4px;padding:10px;box-shadow:0 30px 60px rgba(28,25,23,.25)}
+.lap .scr img{width:100%;display:block;border-radius:6px}
+.lap .base{height:16px;background:linear-gradient(#d6d3d1,#a8a29e);border-radius:0 0 18px 18px;margin:0 -6%}
+.feat{padding:120px 0;border-top:1px solid var(--line)}
+.feat h2{font-family:C;font-weight:900;font-size:clamp(40px,5.5vw,76px);line-height:1.05;margin:0 0 40px;max-width:760px}
+.grid{position:relative;z-index:12;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.grid div{background:var(--bg);padding:26px}
+.grid b{display:block;font-size:19px;margin-bottom:6px}
+.grid p{margin:0;color:var(--mut);font-size:15.5px}
+.grid small{font-family:CL,C;font-weight:900;color:var(--o);font-size:14px}
+.feat .spot{left:4%;top:60px}
+.end{min-height:90vh;display:flex;align-items:center;text-align:center;border-top:1px solid var(--line)}
+.end .w{width:100%}
+.end h2{font-family:C;font-weight:900;font-size:clamp(56px,9vw,140px);line-height:1;margin:0 0 20px}
+.end p{font-size:19px;color:#44403c;margin:0 0 30px}
+.end .spot{left:50%;top:0;transform:translateX(-50%)}
+.end .gap{height:calc(var(--cs) * 1.6)}
+.end .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.end .btn.or{font-size:18px;padding:15px 30px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 0 34px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+  :root{--cs:120px}
+  header nav{display:none}
+  .hero .w{padding-top:215px}
+  .hero .spot{left:50%;top:40px;margin-left:calc(var(--cs) / -2)}
+  .step .w{grid-template-columns:1fr;gap:10px}
+  .step .vis{min-height:300px}
+  .grid{grid-template-columns:1fr}
+  .feat .spot{left:6%;top:30px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="w">
+  <a class="brand" href="#top"><img src="logo.svg" alt="">TAKO</a>
+  <nav><a href="#s1">التحميل</a><a href="#s2">التثبيت</a><a href="#f">المزايا</a></nav>
+  <div class="r"><a class="btn dk" href="https://github.com/crmdz/crm-updates/raw/main/setup/CRM-Setup.zip">حمّل مجانًا</a></div>
+</div></header>
+
+<div id="stage"><div id="shadow"></div><div id="cubew"><div id="cube">
+  <div class="fc f1"><div class="tee"><i class="a"></i><i class="b"></i></div></div>
+  <div class="fc f2"></div><div class="fc f3"></div><div class="fc f4"></div>
+  <div class="fc f5"><div class="tape"></div></div><div class="fc f6"></div>
+</div></div></div>
+
+<section class="hero" id="top"><div class="w" style="width:100%">
+  <div class="spot" data-rx="-18" data-ry="35" data-s="1.15"></div>
+  <h1><span>كل تجارتك</span><span class="gh">في صندوق</span><span>واحد<span class="o" style="display:inline">.</span></span></h1>
+  <div class="row">
+    <p>المحل، الجملة والبيع أونلاين: الطلبيات، المخزون، شركات التوصيل والأرباح، في برنامج عربي بسيط يعمل حتى بلا إنترنت.</p>
+    <a class="btn or" href="#s1">ابدأ في <bdi dir="ltr">3</bdi> خطوات ←</a>
+  </div>
+</div><div class="scroll"><i></i>مرّر للأسفل</div></section>
+
+<section class="step" id="s1"><div class="w">
+  <div class="rv">
+    <div class="num">01</div>
+    <h2>حمّله.</h2>
+    <p>ملف واحد لـ <bdi dir="ltr">Windows 10</bdi> و <bdi dir="ltr">11</bdi>. اضغط الزر فيبدأ التنزيل مباشرة. افتح الملف من التنزيلات واضغط <b><bdi dir="ltr">Extraire tout</bdi></b>.</p>
+    <a class="btn or" href="https://github.com/crmdz/crm-updates/raw/main/setup/CRM-Setup.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> حمّل TAKO مجانًا</a>
+    <div class="chips" style="margin-top:18px"><span>حوالي <bdi dir="ltr">100</bdi> ميغا</span><span>تجربة <bdi dir="ltr">3</bdi> أيام</span><span>بلا بطاقة بنكية</span></div>
+  </div>
+  <div class="vis"><div class="spot" data-rx="-25" data-ry="-40" data-s="1"></div></div>
+</div></section>
+
+<section class="step" id="s2"><div class="w">
+  <div class="rv">
+    <div class="num">02</div>
+    <h2>ثبّته.</h2>
+    <p>شغّل <b><bdi dir="ltr">TAKO-Setup</bdi></b>. لأن البرنامج جديد قد يظهر تنبيه أزرق من Windows: اضغط <b style="white-space:nowrap">Informations complémentaires</b> ثم <b style="white-space:nowrap">Exécuter quand même</b>، ثم «التالي» حتى النهاية.</p>
+    <div class="chips"><span>دقيقة واحدة</span><span>بلا صلاحيات المدير</span><span>بياناتك تبقى في جهازك</span></div>
+  </div>
+  <div class="vis">
+    <div class="spot" data-rx="-30" data-ry="200" data-s=".62" style="left:84%;top:14%"></div>
+    <div class="win"><div class="h">Windows a protégé votre ordinateur</div><div class="c">Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.<br><br><u>Informations complémentaires</u></div><div class="bt"><span class="hl">Exécuter quand même</span><span>Ne pas exécuter</span></div></div>
+  </div>
+</div></section>
+
+<section class="step" id="s3"><div class="w">
+  <div class="rv">
+    <div class="num">03</div>
+    <h2>ابدأ البيع.</h2>
+    <p>تظهر أيقونة TAKO على سطح المكتب. اختر نوع تجارتك في دقيقة، أو جرّب المتجر التجريبي الجاهز، وتبدأ تجربتك المجانية فورًا.</p>
+    <div class="chips"><span>عربي · Français · English</span><span>تحديثات مجانية تلقائية</span></div>
+  </div>
+  <div class="vis">
+    <div class="spot" data-rx="-14" data-ry="390" data-s=".5" style="left:22%;top:-4%"></div>
+    <div class="lap"><div class="scr"><img src="app.jpg" alt="لوحة تحكم TAKO"></div><div class="base"></div></div>
+  </div>
+</div></section>
+
+<section class="feat" id="f"><div class="w">
+  <div class="spot" data-rx="-20" data-ry="520" data-s=".55"></div>
+  <h2 class="rv">صندوق واحد،<br>وكل ما تحتاجه تجارتك داخله.</h2>
+  <div class="grid rv">
+    <div><small>01</small><b>الطلبيات أونلاين</b><p>طلبيات متجرك على <bdi dir="ltr">YouCan</bdi> و <bdi dir="ltr">Shopify</bdi> و <bdi dir="ltr">WooCommerce</bdi> تدخل وحدها، وتؤكّدها بمكالمة.</p></div>
+    <div><small>02</small><b>شركات التوصيل</b><p>ترسل الطرود إلى <bdi dir="ltr">Yalidine</bdi> و <bdi dir="ltr">ZR Express</bdi> وغيرهما، وتتابع المبالغ قيد التحصيل.</p></div>
+    <div><small>03</small><b>المخزون</b><p>تعرف ما نفد وما قلّ، وقيمة سلعتك والربح المتوقع، مع ملصقات الباركود.</p></div>
+    <div><small>04</small><b>المحل والكاشير</b><p>بيع سريع بالباركود أو كاميرا الهاتف، والكريدي وغلق الصندوق كل يوم.</p></div>
+    <div><small>05</small><b>الجملة</b><p>فواتير آجلة، أسعار جملة، كشف حساب لكل زبون والمندوبون.</p></div>
+    <div><small>06</small><b>الأرباح بوضوح</b><p>الربح الصافي بعد المصاريف والتوصيل، وأحسن المنتجات والولايات.</p></div>
+  </div>
+</div></section>
+
+<section class="end"><div class="w">
+  <div class="spot" data-rx="-22" data-ry="765" data-s="1"></div>
+  <div class="gap"></div>
+  <h2>جرّبه اليوم.</h2>
+  <p><bdi dir="ltr">3</bdi> أيام مجانية كاملة، وإذا أعجبك نفعّله لك عبر واتساب.</p>
+  <div class="cta">
+    <a class="btn or" href="https://github.com/crmdz/crm-updates/raw/main/setup/CRM-Setup.zip">حمّل TAKO مجانًا</a>
+    <a class="btn ln" href="https://wa.me/213542608169?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20TAKO">اسألنا على واتساب</a>
+  </div>
+</div></section>
+<footer>© <bdi dir="ltr">2026</bdi> TAKO · صُنع في الجزائر</footer>
+
+<script>
+(function(){
+  var cw=document.getElementById('cubew'),cube=document.getElementById('cube'),sh=document.getElementById('shadow'),hd=document.getElementById('hd');
+  var spots=[].slice.call(document.querySelectorAll('.spot'));
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sm(x){return x<=0?0:x>=1?1:x*x*(3-2*x)}
+  function L(a,b,t){return a+(b-a)*t}
+  var t0=performance.now();
+  window.__T=null;
+  function frame(now){
+    if(window.__T!==null)now=t0+window.__T;
+    var vh=innerHeight,f=scrollY+vh/2;
+    var P=spots.map(function(s){var r=s.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,Y:r.top+scrollY+r.height/2,rx:+s.dataset.rx,ry:+s.dataset.ry,s:+s.dataset.s}});
+    var i=0;while(i<P.length-2&&f>P[i+1].Y)i++;
+    var a=P[i],b=P[i+1];
+    var t=(f-a.Y)/(b.Y-a.Y);t=Math.max(0,Math.min(1,t));
+    var e=sm((t-.2)/.6);
+    var arc=Math.sin(e*Math.PI)*-60;
+    var x=L(a.x,b.x,e),y=L(a.y,b.y,e)+arc;
+    var idle=rm?0:Math.sin((now-t0)/900)*6;
+    var rx=L(a.rx,b.rx,e)+idle*.6,ry=L(a.ry,b.ry,e)+idle,s=L(a.s,b.s,e);
+    var cs=cw.offsetWidth;
+    cw.style.transform='translate('+(x-cs/2)+'px,'+(y-cs/2+idle)+'px) scale('+s+')';
+    cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';
+    sh.style.transform='translate('+(x-cs/2)+'px,'+(y+cs*s*.62)+'px) scale('+(s*(1-Math.abs(arc)/200))+','+s+')';
+    sh.style.opacity=.9-Math.abs(arc)/120;
+    hd.classList.toggle('sc',scrollY>20);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.2});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
