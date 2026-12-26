@@ -85,6 +85,10 @@ section{position:relative}
 .lap .scr{background:#111;border-radius:16px 16px 4px 4px;padding:10px;box-shadow:0 30px 60px rgba(28,25,23,.25)}
 .lap .scr img{width:100%;display:block;border-radius:6px}
 .lap .base{height:16px;background:linear-gradient(#d6d3d1,#a8a29e);border-radius:0 0 18px 18px;margin:0 -6%}
+.vid{padding:110px 0;border-top:1px solid var(--line)}
+.vid h2{font-family:C;font-weight:900;font-size:clamp(40px,5.5vw,76px);line-height:1.1;margin:0 0 14px}
+.vid p{font-size:18px;color:#44403c;margin:0 0 30px;max-width:640px}
+.vid video{position:relative;z-index:12;display:block;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:18px;background:#f6f3ec;border:1px solid var(--line);box-shadow:0 30px 60px rgba(28,25,23,.18)}
 .feat{padding:120px 0;border-top:1px solid var(--line)}
 .feat h2{font-family:C;font-weight:900;font-size:clamp(40px,5.5vw,76px);line-height:1.05;margin:0 0 40px;max-width:760px}
 .grid{position:relative;z-index:12;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
@@ -120,7 +124,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 0 34px}
 <body>
 <header id="hd"><div class="w">
   <a class="brand" href="#top"><img src="logo.svg" alt="">TAKO</a>
-  <nav><a href="#s1">التحميل</a><a href="#s2">التثبيت</a><a href="#f">المزايا</a></nav>
+  <nav><a href="#s1">التحميل</a><a href="#s2">التثبيت</a><a href="#v">الفيديو</a><a href="#f">المزايا</a></nav>
   <div class="r"><a class="btn dk" href="https://github.com/crmdz/crm-updates/raw/main/setup/CRM-Setup.zip">حمّل مجانًا</a></div>
 </div></header>
 
@@ -174,6 +178,12 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 0 34px}
     <div class="spot" data-rx="-14" data-ry="390" data-s=".5" style="left:22%;top:-4%"></div>
     <div class="lap"><div class="scr"><img src="app.jpg" alt="لوحة تحكم TAKO"></div><div class="base"></div></div>
   </div>
+</div></section>
+
+<section class="vid" id="v"><div class="w">
+  <h2>شاهد كيف تبدأ.</h2>
+  <p>من التثبيت إلى أول استعمال في دقيقة ونصف. وداخل البرنامج، في كل صفحة زر «شاهد الشرح» بفيديو قصير خاص بها.</p>
+  <video controls playsinline preload="none" poster="ibda.jpg" src="https://crmdz.github.io/crm-updates/videos/ibda-maa-tako.mp4" aria-label="فيديو: ابدأ مع TAKO"></video>
 </div></section>
 
 <section class="feat" id="f"><div class="w">
