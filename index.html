@@ -209,9 +209,23 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 0 34px}
     <a class="btn ln" href="https://wa.me/213542608169?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20TAKO">اسألنا على واتساب</a>
   </div>
 </div></section>
-<footer>© <bdi dir="ltr">2026</bdi> TAKO · صُنع في الجزائر</footer>
+<footer>© <bdi dir="ltr">2026</bdi> TAKO · صُنع في الجزائر<br><small>نعدّ مرات فتح الصفحة والتحميل وأول تشغيل للبرنامج: عدد فقط، دون أي معلومة عنك.</small></footer>
 
 <script>
+// عدّاد مجهول: فتح الصفحة والتحميل. زيارات صاحب الصفحة لا تُحسب بعد فتحها مرة بـ ?ana
+(function(){
+  var U='https://crm-relay.crmdz.workers.dev/c/',m={};
+  function get(s,k){try{return s.getItem(k)}catch(e){return m[k]}}
+  function set(s,k,v){try{s.setItem(k,v)}catch(e){m[k]=v}}
+  function hit(k){try{fetch(U+k,{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){})}catch(e){}}
+  if(/[?&]ana\b/.test(location.search))set(localStorage,'tako-ana','1');
+  if(get(localStorage,'tako-ana'))return;
+  if(!get(sessionStorage,'tako-v')){set(sessionStorage,'tako-v','1');hit('visit')}
+  document.querySelectorAll('a[href$="CRM-Setup.zip"]').forEach(function(a){a.addEventListener('click',function(){
+    if(Date.now()-(+get(localStorage,'tako-d')||0)<600000)return; // ضغطتان متتاليتان = تحميل واحد
+    set(localStorage,'tako-d',String(Date.now()));hit('download');
+  })});
+})();
 (function(){
   var cw=document.getElementById('cubew'),cube=document.getElementById('cube'),sh=document.getElementById('shadow'),hd=document.getElementById('hd');
   var spots=[].slice.call(document.querySelectorAll('.spot'));
